@@ -1,5 +1,26 @@
 # Introduction
-The Digital Waters Water Quality Monitor (WQM) is a device intended to monitor water quality long-term using a sensor array including a camera, on-board data sotrage, external communications, and a variety of power options.
+The Digital Waters Water Quality Monitor (WQM) is a device intended to monitor water quality long-term using a sensor array including a camera, on-board data storage, external communications, and a variety of power options.
 The ESP32 device described in this wiki is the third incarnation of the WQM (formerly WMD). The original WMD used a Raspberry Pi Zero, a single temperature sensor, and had an internal battery that required disassembly to swap. The second revision of the device used a custom analog circuitry board to support an array of common water sensors (turbidity, ORP, pH, conductivity, dissolved oxygen, and temperature) and supported both the Raspberry Pi Zero and ESP32 Freenove dev board. This third incarnation drops support for the RPi Zero in favor of a much smaller form factor, built-in battery management, power-swapover, remote communications and power options, and dedicated lighting circuitry. 
+The WQM is highly configurable, supporting a number of different sensor types, communication, and power options.
+
+## Sensor Array and Analog Interface
+The WQM is equipped with a "hat"-type board which support a number of analog sensors including: ORP, pH, dissolved oxygen, conductivity, turbidity, and two types of temperature sensors (NTC-type and PT-1000-type). THe device itself is configurable in that many combinations of these sensors are supported. All analog circuits are converted to a 12-bit digital reading via a MCP3208 ADC. This, in turn, is read periodically by the Microprocessor unit (MPU). 
+The analog portion of the board is powered with 5V and 2 low-drift voltage regulators. The analog board can be switched off with a single GPIO line when not in use to save power. 
+In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal monitoring.
+
+## Power
+Power is available via an internal battery or an external umbilical. While there is currently no built-in battery charger, the input section of the board does support a battery pack that can charge from 12-32V and supply ~5.8+V. The umbilical power supports 12-32V (and possibly lower). The design intent is that the unit can support external power only, internal power only, or external power with an internl backup battery that charges from the extetrnal power when available.
+
+## Camera
+The WQM is equipped with a 3Mpx or 5Mpx camera. The camera can take pictures if the water in a light-shrouded camera chamber. This chamber is equipped with a Secchi-style disk or a graticule for gauging the condition of the water. In addition to the camera, an LED illumiation ring provides consistent lighting to be able to quantify water conditions. 
+
+## Communications
+The WQM has a generic serial communications port via RS-485. This is a 2-wire differential, half-duplex serial port intended for use with AT-style modems. Currently supported are LoRa, WiFi, and LTE modems. The WiFi modem is a native RS-485-to-WiFi bridge that requires some pre-configuration before using with the WQM (P/N Elfin EW11A). The LTE modem is a Blues Note WiFi which communicates with a 3rd-party server before forwarding the data to our own cloud instance.
+The ESP32 does have built-in WiFi capability, however radio will not penetrate water and so when submerged this is not available. It may be possible to have partially submerged devices which could use this interface, or an extension coax cable to a floating antenna platform; however, at the moment, this is a TBD.
+
+## Data
+The WQM produces data records at fixed intervals (at the moment this is in 5-minute intervals, however a schedule facility is in the works). The data consists of the data specific to each of the attached sensors, a timestamp, and image data. There is also metadata pertaining to the device itself (device ID, location information, timezone, etc.). There should also be operational data available as well although this has not be spec'd yet (battery status, errors, reboot events, general status, internal temperature and humidity, brownout events, watchdog reset events, etc.)
+
+
 
 
