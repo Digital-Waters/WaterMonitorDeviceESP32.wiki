@@ -50,7 +50,7 @@ The ESP32 does have built-in WiFi capability, however radio will not penetrate w
 
 ## Data
 The WQM produces data records at fixed intervals (at the moment this is in 5-minute intervals, however a schedule facility is in the works). The data consists of the data specific to each of the attached sensors, a timestamp, and image data. There is also metadata pertaining to the device itself (device ID, location information, timezone, etc.). There should also be operational data available as well although this has not be spec'd yet (battery status, errors, reboot events, general status, internal temperature and humidity, brownout events, watchdog reset events, etc.)
-Data is saved locally to an SD card nad depending on the type of communication option attached, it may then also deliver this data directly to Digital Water's cloud server, a customer's server, or cache the data locally until a phone with the Digital Water's app is brought into range of the onboard WIFi / BT modem. In this latter case, the use case is that the while the unit is removed from the water to swap the battery the data will be transferred to the phone. 
+Data is saved locally to an SD card and depending on the type of communication option attached, it may then also deliver this data directly to Digital Water's cloud server, ~a customer's server~, or cache the data locally until a phone with the Digital Water's app is brought into range of the onboard WIFi / BT modem. In this latter case, the use case is that the while the unit is removed from the water to swap the battery the data will be transferred to the phone. 
 
 
 # Production / Comissioning
