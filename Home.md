@@ -1,6 +1,24 @@
 # Introduction
 The Digital Waters Water Quality Monitor (WQM) is a device intended to monitor water quality long-term using a sensor array including a camera, on-board data storage, external communications, and a variety of power options.
-Typical use cases are 
+
+Proposed communication configurations are:
+- Internal WiFi + Internal antenna (device floating)
+- Internal WiFi + External Antenna (antenna floating / device submerged)
+- Internal WiFi (no comms until servicing)
+- External WiFi modem (umbilical cable + shore / buoy tether)
+- External LTE modem (umbilical cable + shore / buoy tether)
+- External LoRa modem (umbilical cable + shore / buoy tether)
+
+Proposed power configurations are:
+- Internal, swappable battery
+- Internal rechargeable battery + umbilical power
+- External umbilical power (various sources 6-24V less cable drop)
+
+Typical use cases are:
+- The device is submerged, tethered to the shore
+- The device is submerged, tethered to a buoy
+- The device is floating, tethered to the shore
+- The device is floating, tethered to a buoy
 
 The ESP32 device described in this wiki is the third incarnation of the WQM (formerly WMD). The original WMD used a Raspberry Pi Zero, a single temperature sensor, and had an internal battery that required disassembly to swap. The second revision of the device used a custom analog circuitry board to support an array of common water sensors (turbidity, ORP, pH, conductivity, dissolved oxygen, and temperature) and supported both the Raspberry Pi Zero and ESP32 Freenove dev board. This third incarnation drops support for the RPi Zero in favor of a much smaller form factor, built-in battery management, power-swapover, remote communications and power options, and dedicated lighting circuitry. 
 The WQM is highly configurable, supporting a number of different sensor types, communication, and power options. This uses the ESP32 Freenove camera board.
@@ -9,6 +27,16 @@ The WQM is highly configurable, supporting a number of different sensor types, c
 The WQM is equipped with a "hat"-type board which support a number of analog sensors including: ORP, pH, dissolved oxygen, conductivity, turbidity, and two types of temperature sensors (NTC-type and PT-1000-type). The device itself is configurable in that many combinations of these sensors are supported. All analog circuits are converted to a 12-bit digital reading via a MCP3208 ADC. This, in turn, is read periodically by the microprocessor unit (MPU). 
 The analog portion of the board is powered with 5V and 2 low-drift voltage regulators. The analog board can be switched off with a single GPIO line when not in use to save power. 
 In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal monitoring.
+
+Supported Sensors:
+- pH
+- ORP
+- Conductivity
+- Dissolved Oxygen
+- Temperature
+- Turbidity
+- Internal temperature
+- Internal humidity
 
 ## Power
 Power is available via an internal battery or an external umbilical. While there is currently no built-in battery charger, the input section of the board does support a battery pack that can charge from 12-32V and supply ~5.8+V. The umbilical power supports 12-32V (and possibly lower). The design intent is that the unit can support external power only, internal power only, or external power with an internl backup battery that charges from the extetrnal power when available. While there is no battery charger, there is a dicharge monitor across the device's ground connection to be able to monitor battery discharge.
