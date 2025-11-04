@@ -29,20 +29,18 @@ The analog portion of the board is powered with 5V and 2 low-drift voltage regul
 In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal monitoring.
 
 
-+-----+------+
-|     |      |
-+-----+------+
-
 
 Supported Sensors:
-- pH
-- ORP
-- Conductivity
-- Dissolved Oxygen
-- Temperature
-- Turbidity
-- Internal temperature
-- Internal humidity
+| Sensor |
+----------
+| pH    |
+| ORP   |
+| Conductivity   |
+| Dissolved Oxygen  |
+| Temperature    |
+| Turbidity      |
+| Internal temperature  |
+| Internal humidity  |
 
 ## Power
 Power is available via an internal battery or an external umbilical. While there is currently no built-in battery charger, the input section of the board does support a battery pack that can charge from 12-32V and supply ~5.8+V. The umbilical power supports 12-32V (and possibly lower). The design intent is that the unit can support external power only, internal power only, or external power with an internl backup battery that charges from the extetrnal power when available. While there is no battery charger, there is a dicharge monitor across the device's ground connection to be able to monitor battery discharge.
