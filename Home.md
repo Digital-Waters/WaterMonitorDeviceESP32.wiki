@@ -92,5 +92,31 @@ Provisioning a WQMD (optional ?)
 8. Add customer details at this point. 
 9. Press "commit", package the device and apply the label printed by the tool. 
 
+
+Example calibration:
+----------------------
+To calibrate a pH probe, it is assumed that several calibration solutions have already been prepared. Typical solutions may be 13.1; 7.0, and 4.6. Also needed is a vial of de-ionized water and a calibrated temperature probe (preferably one for each solution)
+1. Start the calibration tool and select pH
+2. Scan the sensor's SN
+3. Place the sensor into the first solution. Swirl it around and allow the readings to settle. After 5-10 seconds the reading should be confirmed.
+4. Remove the sensor from the test solution and clean it gently in the de-ionized water. 
+5. Apply 3 & 4 to the other 2 solutions
+6. The calibration values for the probe will have been saved by the tool. 
+
+In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values. These will be applied to the raw readings from the probe in the field along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
+
+pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
+
+Where:
+     * pH(s) = pH of a standard solution = 7
+     * Es = Electrical potential at reference
+     * Ex = Electric potential at pH measuring electrode
+     * R = 8.314510 J / (mol*K) [Universal gas constant]
+     * T is the temperature in kelvin
+     * F = 9.6485309x10^4 C/mol [Faraday constant]
+
+
+
+
 The unit should have some way of recognizing that it has not been comissioned and to start that process. Sensor arrays will be calibrated separately using a TBD procedure appropriate for each type of sensor. Note that sensor arrays consist of multiple sensors. The idea is that these be released as a unit for the enterprise tier of product and can be swapped out as a whole -- other sensors being recycled or maintained by Digital Waters. However, we may also sell individual sensors for kit versions of the unit in which case these will have separate calibration values and serial numbers each. (Or maybe we don't calibrate them? Maybe we poset instructions on how to calibrate them and include a calibration routine in the unit itself?)
  
