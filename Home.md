@@ -103,7 +103,7 @@ To calibrate a pH probe, it is assumed that several calibration solutions have a
 5. Apply 3 & 4 to the other 2 solutions
 6. The calibration values for the probe will have been saved by the tool. 
 
-In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values. These will be applied to the raw readings from the probe in the field along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
+In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values. These will be applied to the raw readings from the probe in the field (e.g. linear interpolation) along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
 
 pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
 
@@ -114,6 +114,10 @@ Where:
 - R = 8.314510 J / (mol*K) [Universal gas constant]
 - T is the temperature in kelvin
 - F = 9.6485309x10^4 C/mol [Faraday constant]
+
+
+For other types of sensors the calibration may require temperature to be taken into account (temperature sensors, for example :P ), but most will require a similar setup with pre-calibrated solutions and readings taken at a few different setpoints. 
+  
 
 
 
