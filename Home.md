@@ -34,7 +34,7 @@ Supported Sensors:
 
 
 | Sensor |
-----------
+|------- |
 | pH    |
 | ORP   |
 | Conductivity   |
