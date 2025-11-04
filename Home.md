@@ -59,24 +59,26 @@ The WQM has a number of parameters that will need to be programmed at commisioni
 The calibration process will proceed something like the following general procedures although they can be combined to save time:
 
 Provisioning a sensor
-1- Start a new sensor entry in a hypothetical technician tool that hasn't been spec'd yet by selecting the sensor type (ORP, pH, TempPT1000, TempNTC, Turbidity, etc.).
-2- Remove an appropriate sensor from the shelf. 
-3- If the sensor has a manufacturer's SN then scan or enter this into the tool.
-4- If there is no manufacturer SN then take a SN sticker from our own stash and apply it to the sensor. Enter it in the tool as in 3.
-5- The tool will bring up the calibration procedure for the class of sensor being entered.
-6- Apply the calibration procedure by going through the steps the tool scpecifies.
-7- If the calibration was successful, mark the sensor as calibrated (with a date sticker or stick it on a different shelf)
-8- Press the "commit" button on the tool which will commit the calibration data along with the sensor type, SN, technician's name, date, other metadata to a production database. 
+---------------------
+1.- Start a new sensor entry in a hypothetical technician tool that hasn't been spec'd yet by selecting the sensor type (ORP, pH, TempPT1000, TempNTC, Turbidity, etc.).
+2.- Remove an appropriate sensor from the shelf. 
+3.- If the sensor has a manufacturer's SN then scan or enter this into the tool.
+4.- If there is no manufacturer SN then take a SN sticker from our own stash and apply it to the sensor. Enter it in the tool as in 3.
+5.- The tool will bring up the calibration procedure for the class of sensor being entered.
+6.- Apply the calibration procedure by going through the steps the tool scpecifies.
+7.- If the calibration was successful, mark the sensor as calibrated (with a date sticker or stick it on a different shelf)
+8.- Press the "commit" button on the tool which will commit the calibration data along with the sensor type, SN, technician's name, date, other metadata to a production database. 
 
 Provisioning a sensor array:
-1- Start a new sensor array/module entry in said hypothetical production tool by selecting the SKU of the sensor array type being provisioned (we will have multiple arrangements of sensors available)
-2- Remove the appropriate sensors, sensor holder, and sensor module PCB from their respective shelves.
-3- Scan the sensro module PCB's Serial Number
-4- Plug the sensor module PCB into the test fixture
-5- Add each sensor as indicated by the tool. "Adding will mean scanning the sensor's SN label, placing it into the holder, and then plugging it into the approriate jack on the sensor module PCB.
-6- Press "test" on the tool. 
-7- If the tool respods with an affirmative, press the "commit" button which will write the SN of the module's PCB, the serial number and calibration values for each sensor to the sensor array PCB EEPROM as well as send this record along with the date, technician's name, and other metadata to the production database.
-8- If the tool returns a failure, then appropriate action will need to be taken. But essentially the procedure is cancelled and the process starts again.
+----------------------------
+1.- Start a new sensor array/module entry in said hypothetical production tool by selecting the SKU of the sensor array type being provisioned (we will have multiple arrangements of sensors available)
+2.- Remove the appropriate sensors, sensor holder, and sensor module PCB from their respective shelves.
+3.- Scan the sensro module PCB's Serial Number
+4.- Plug the sensor module PCB into the test fixture
+5.- Add each sensor as indicated by the tool. "Adding will mean scanning the sensor's SN label, placing it into the holder, and then plugging it into the approriate jack on the sensor module PCB.
+6.- Press "test" on the tool. 
+7.- If the tool respods with an affirmative, press the "commit" button which will write the SN of the module's PCB, the serial number and calibration values for each sensor to the sensor array PCB EEPROM as well as send this record along with the date, technician's name, and other metadata to the production database.
+8.- If the tool returns a failure, then appropriate action will need to be taken. But essentially the procedure is cancelled and the process starts again.
 
 The unit should have some way of recognizing that it has not been comissioned and to start that process. Sensor arrays will be calibrated separately using a TBD procedure appropriate for each type of sensor. Note that sensor arrays consist of multiple sensors. The idea is that these be released as a unit for the enterprise tier of product and can be swapped out as a whole -- other sensors being recycled or maintained by Digital Waters. However, we may also sell individual sensors for kit versions of the unit in which case these will have separate calibration values and serial numbers each. (Or maybe we don't calibrate them? Maybe we poset instructions on how to calibrate them and include a calibration routine in the unit itself?)
  
