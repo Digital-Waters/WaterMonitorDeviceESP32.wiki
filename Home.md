@@ -60,14 +60,14 @@ The calibration process will proceed something like the following general proced
 
 Provisioning a sensor
 ---------------------
-1.- Start a new sensor entry in a hypothetical technician tool that hasn't been spec'd yet by selecting the sensor type (ORP, pH, TempPT1000, TempNTC, Turbidity, etc.).
-2.- Remove an appropriate sensor from the shelf. 
-3.- If the sensor has a manufacturer's SN then scan or enter this into the tool.
-4.- If there is no manufacturer SN then take a SN sticker from our own stash and apply it to the sensor. Enter it in the tool as in 3.
-5.- The tool will bring up the calibration procedure for the class of sensor being entered.
-6.- Apply the calibration procedure by going through the steps the tool scpecifies.
-7.- If the calibration was successful, mark the sensor as calibrated (with a date sticker or stick it on a different shelf)
-8.- Press the "commit" button on the tool which will commit the calibration data along with the sensor type, SN, technician's name, date, other metadata to a production database. 
+1. Start a new sensor entry in a hypothetical technician tool that hasn't been spec'd yet by selecting the sensor type (ORP, pH, TempPT1000, TempNTC, Turbidity, etc.).
+2. Remove an appropriate sensor from the shelf. 
+3. If the sensor has a manufacturer's SN then scan or enter this into the tool.
+4. If there is no manufacturer SN then take a SN sticker from our own stash and apply it to the sensor. Enter it in the tool as in 3.
+5. The tool will bring up the calibration procedure for the class of sensor being entered.
+6. Apply the calibration procedure by going through the steps the tool scpecifies.
+7. If the calibration was successful, mark the sensor as calibrated (with a date sticker or stick it on a different shelf)
+8. Press the "commit" button on the tool which will commit the calibration data along with the sensor type, SN, technician's name, date, other metadata to a production database. 
 
 Provisioning a sensor array:
 ----------------------------
