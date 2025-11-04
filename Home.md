@@ -80,5 +80,17 @@ Provisioning a sensor array:
 7. If the tool respods with an affirmative, press the "commit" button which will write the SN of the module's PCB, the serial number and calibration values for each sensor to the sensor array PCB EEPROM as well as send this record along with the date, technician's name, and other metadata to the production database.
 8. If the tool returns a failure, then appropriate action will need to be taken. But essentially the procedure is cancelled and the process starts again.
 
+Provisioning a WQMD (optional ?)
+--------------------
+1. Begin the hypothetical production tool by selecting "provision device" from the menu along with the appropriate sensor array type.
+2. Select an assembled WQMD from the shelf and scan its serial number. 
+3. Select the appropriate sensor array type from the shelf and scan its serial number. (The tool should be smart enough to signal if the sensor array is not the same as the one selected in 1)
+4. Plug the sensor array into the device.
+5. Power on the device. 
+6. After a few seconds the device should have read the sensor's eeprom, self-configured, and attempted to contact the production database. This will be indicated on the produciton tool.
+7. If the lights are green (none of the sensors are out of calibration, the device has passed self test, the comms worked, etc.) then proceed to 8, otherwise address the issues as they are indicated on the production tool.
+8. Add customer details at this point. 
+9. Press "commit", package the device and apply the label printed by the tool. 
+
 The unit should have some way of recognizing that it has not been comissioned and to start that process. Sensor arrays will be calibrated separately using a TBD procedure appropriate for each type of sensor. Note that sensor arrays consist of multiple sensors. The idea is that these be released as a unit for the enterprise tier of product and can be swapped out as a whole -- other sensors being recycled or maintained by Digital Waters. However, we may also sell individual sensors for kit versions of the unit in which case these will have separate calibration values and serial numbers each. (Or maybe we don't calibrate them? Maybe we poset instructions on how to calibrate them and include a calibration routine in the unit itself?)
  
