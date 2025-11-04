@@ -108,12 +108,12 @@ In the case of pH above, the calibration values are simply the probe's actual re
 pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
 
 Where:
-     * pH(s) = pH of a standard solution = 7
-     * Es = Electrical potential at reference
-     * Ex = Electric potential at pH measuring electrode
-     * R = 8.314510 J / (mol*K) [Universal gas constant]
-     * T is the temperature in kelvin
-     * F = 9.6485309x10^4 C/mol [Faraday constant]
+- pH(s) = pH of a standard solution = 7
+- Es = Electrical potential at reference
+- Ex = Electric potential at pH measuring electrode
+- R = 8.314510 J / (mol*K) [Universal gas constant]
+- T is the temperature in kelvin
+- F = 9.6485309x10^4 C/mol [Faraday constant]
 
 
 
