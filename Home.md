@@ -73,11 +73,11 @@ Provisioning a sensor array:
 ----------------------------
 1. Start a new sensor array/module entry in said hypothetical production tool by selecting the SKU of the sensor array type being provisioned (we will have multiple arrangements of sensors available)
 2. Remove the appropriate sensors, sensor holder, and sensor module PCB from their respective shelves.
-3. Scan the sensro module PCB's Serial Number
+3. Scan the sensor module PCB's Serial Number
 4. Plug the sensor module PCB into the test fixture
-5. Add each sensor as indicated by the tool. "Adding will mean scanning the sensor's SN label, placing it into the holder, and then plugging it into the approriate jack on the sensor module PCB.
+5. Add each sensor as indicated by the tool. "Adding" will mean scanning the sensor's SN label, placing it into the holder, and then plugging it into the approriate jack on the sensor module PCB.
 6. Press "test" on the tool. 
-7. If the tool respods with an affirmative, press the "commit" button which will write the SN of the module's PCB, the serial number and calibration values for each sensor to the sensor array PCB EEPROM as well as send this record along with the date, technician's name, and other metadata to the production database.
+7. If the tool responds with an affirmative, press the "commit" button which will write the SN of the module's PCB, the serial number and calibration values for each sensor to the sensor array PCB EEPROM as well as send this record along with the date, technician's name, and other metadata to the production database.
 8. If the tool returns a failure, then appropriate action will need to be taken. But essentially the procedure is cancelled and the process starts again.
 
 Provisioning a WQMD (optional ?)
@@ -95,7 +95,7 @@ Provisioning a WQMD (optional ?)
 
 Example calibration:
 ----------------------
-To calibrate a pH probe, it is assumed that several calibration solutions have already been prepared. Typical solutions may be 13.1; 7.0, and 4.6. Also needed is a vial of de-ionized water and a calibrated temperature probe (preferably one for each solution)
+To calibrate a pH probe, it is assumed that several calibration solutions have already been prepared. Typical solutions may be 13.1; 7.0, and 4.6. Also needed is a container of de-ionized water and a calibrated temperature probe (preferably one for each solution)
 1. Start the calibration tool and select pH
 2. Scan the sensor's SN
 3. Place the sensor into the first solution. Swirl it around and allow the readings to settle. After 5-10 seconds the reading should be confirmed.
@@ -103,7 +103,7 @@ To calibrate a pH probe, it is assumed that several calibration solutions have a
 5. Apply 3 & 4 to the other 2 solutions
 6. The calibration values for the probe will have been saved by the tool. 
 
-In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values. These will be applied to the raw readings from the probe in the field (e.g. linear interpolation) along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
+In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values (e.g. sensor reads 7.4 in a 7.0 solution, calibration value is 0.4@7.0). These will be applied to the raw readings from the probe in the field (e.g. linear interpolation) along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
 
 pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
 
