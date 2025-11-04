@@ -28,6 +28,12 @@ The WQM is equipped with a "hat"-type board which support a number of analog sen
 The analog portion of the board is powered with 5V and 2 low-drift voltage regulators. The analog board can be switched off with a single GPIO line when not in use to save power. 
 In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal monitoring.
 
+
++-----+------+
+|     |      |
++-----+------+
+
+
 Supported Sensors:
 - pH
 - ORP
