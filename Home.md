@@ -31,6 +31,8 @@ In addition to the external sensors, the board supports a DHT20-style temperatur
 
 
 Supported Sensors:
+
+
 | Sensor |
 ----------
 | pH    |
