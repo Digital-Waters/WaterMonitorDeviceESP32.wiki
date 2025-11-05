@@ -19,7 +19,7 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblSensors : values
 * Discuss : tblSensorTypes : values
 * Discuss : tblDeviceHardwareVersions : values
-
+* Discuss : derived data storage
 
 
 ## Overall Notes
