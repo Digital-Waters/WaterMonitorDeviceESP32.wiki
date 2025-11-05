@@ -1,8 +1,29 @@
 _This is the notes for the proposed database schema. Included are details about tables, explanations, call outs for more info, etc._
 
+## TODO List
+*  Discuss : table naming: tblCustomers vs tblOrganizations
+*  Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
+*  Discuss : location relationships
+*  Discuss : Device logs requirements
+*  Discuss : tblOrganizations
+   * isActive and isDeleted. Do we need both?
+*  Discuss : tblDevices 
+   * do we need to add enclosure types?
+   * isActive needed? Evaluate tblDeviceStatuses values first.
+   * do we need to keep the history of a device if it moves between orgs?
+* Discuss : tblTechnicians : add more details about the tech? email? OR tie to a user record?
+* Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
+* Discuss : tblOrganizationTypes : values
+* Discuss : tblUserRoles : values
+* Discuss : tblDeviceStatuses : values
+* Discuss : tblSensors : values
+* Discuss : tblSensorTypes : values
+* Discuss : tblDeviceHardwareVersions : values
+
+
+
 ## Overall Notes
-- all timestamps shall be in UTC, timezone recording TBD
-- db todo: location relationships
+-
 
 ## Table Notes. 
 For more detailed DB information and relationships, consult the Miro board. Currently v3
@@ -38,7 +59,7 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 **tblDevices**
 - The primary device table, contains device information
 
-- db todo : enclosure types?
+
 
 **tblDeviceStatuses**
 - lookup table. Used to indicate the current status of the device
@@ -86,7 +107,6 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 
 **tblTechnicians**
 - table contains records for technicians who are provisioning sensors and arrays
-- db todo: add more details about the tech? email? OR tie to a user record?
 
 ***
 
