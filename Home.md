@@ -26,12 +26,49 @@ The WQM is highly configurable, supporting a number of different sensor types, c
 ## Sensor Array and Analog Interface
 The WQM is equipped with a "hat"-type board which support a number of analog sensors including: ORP, pH, dissolved oxygen, conductivity, turbidity, and two types of temperature sensors (NTC-type and PT-1000-type). The device itself is configurable in that many combinations of these sensors are supported. All analog circuits are converted to a 12-bit digital reading via a MCP3208 ADC. This, in turn, is read periodically by the microprocessor unit (MPU). 
 The analog portion of the board is powered with 5V and 2 low-drift voltage regulators. The analog board can be switched off with a single GPIO line when not in use to save power. 
-In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal monitoring.
 
+In addition to the external sensors, the board supports a DHT20-style temperature + humidity sensor for internal environmental monitoring.
+
+Analog sensors give readings that must be amplified, buffered, translated to digital codes, and then corrected for a variety of factors. The analog-to-digital converter also has its own characetristics which must be accounted for in order to obtain accurate measurements. In addition, temperature itself plays a very large role in the accuracy of certain measurements. pH, for exapmle, is very suceptible to temperature variations and so must be closely associated with the environmental temperature at the time the measurement was taken. Analog probes also vary in their accuracy due to construction materials, vendor build quality, sensor age, among other factors. For this reason sensors must be calibrated in order to obtain the most accurate measurements possible. This procedure varies from probe type to probe type but in general, the actual readings of the sensors against a known measurement are taken and saved along with the probe. When a reading is taken in the field, these calibration values are used to skew the readings towards their accurate values. For example, if a pH probe reads 7.4 in a 7.0 pH solution then that probe will be adjusted by 0.4 in any field measurments it takes. 
+
+The general process for correcting measurements is as follows:
+1. Apply the ADC correction for gain and offset.
+2. Take the average of several measurements.
+3. Divide out any amplification factor (e.g. if an analog signal was amplified by a factor of 2, divide by 2).
+4. Apply the sensor's specific linearization function along with temperature and calibration values.
+
+As an example, we can use pH. Assuming the ADC has a gain error of 1.1 and an offset error of -1; the water temperature at the time of the reading was 18.5 °C, and we average 5 readings, and the pH calibration gives us a gain and offset of -1.05 and 0.3, respectively.
+
+For each reading we apply the ADC correction: 
+
+ADC_correction(x) = (x + 1) / 1.1
+
+Then average all 5 readings:
+
+Avg = [ADC_correction(x) + ADC_correction(x+1) + ADC_correction(x+2) + ADC_correction(x+3) + ADC_correction(x+4)] / 5
+
+Then apply a linear interpolation function to the result using the pH calibration values:
+
+PH_c = (Avg - 0.3) / -1.05
+
+And finally we can apply the pH conversion equation:
+
+pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
+
+Where:
+- pH(s) = pH of a standard solution = 7
+- Es = Electrical potential at reference
+- Ex = Electric potential at pH measuring electrode
+- R = 8.314510 J / (mol*K) [Universal gas constant]
+- T is the temperature in kelvin
+- F = 9.6485309x10^4 C/mol [Faraday constant]
+
+Which results in the final value of 
+
+pH = 7 + (PH_c * F) / (R*ln(10) * (18.5 + 273.15))
 
 
 Supported Sensors:
-
 
 | Sensor | Range   | Units |
 | ---    |  ---    | ---   |
@@ -41,9 +78,13 @@ Supported Sensors:
 | Dissolved Oxygen  | [0.00, 100.00] | % |
 | Temperature    | [-40.0, 100.0] | C |
 | Turbidity      | [0,1500 (TBC) ] | NTU |
-| Internal temperature  | [-40.0, 100.0] | C |
+| Internal temperature  | [-40.0, 100.0] | °C |
 | Internal humidity  | [0.00, 100.00] | % |
 
+
+### Sensor subtypes
+Sensors can come in several varieties based on sensor type and vendor. Conductivity sensors, for example, are specified by their sensitivity in K values: K0.001, K0.01, K0.1, K1, K10, etc. They are not necessarily powers of 10. 
+Temperature sensors come in various types as well. Platinum resistive types are rated by the ideal resistance at STP; for example the PT-1000 probes spec'd for our prototype unit have a resistance of 1000 Ω at 20°C. NTC and PTC thermistors are rated by their Beta value which corresponds to their logarithmic response over their operational temperatures. 
 
 
 
@@ -112,23 +153,10 @@ To calibrate a pH probe, it is assumed that several calibration solutions have a
 5. Apply 3 & 4 to the other 2 solutions
 6. The calibration values for the probe will have been saved by the tool. 
 
-In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values (e.g. sensor reads 7.4 in a 7.0 solution, calibration value is 0.4@7.0). These will be applied to the raw readings from the probe in the field (e.g. linear interpolation) along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula:
-
-pH(X) = pH(S) + ((Es-Ex)*F) / (R*T*ln(10))
-
-Where:
-- pH(s) = pH of a standard solution = 7
-- Es = Electrical potential at reference
-- Ex = Electric potential at pH measuring electrode
-- R = 8.314510 J / (mol*K) [Universal gas constant]
-- T is the temperature in kelvin
-- F = 9.6485309x10^4 C/mol [Faraday constant]
-
+In the case of pH above, the calibration values are simply the probe's actual readings in the calibration solutions versus the expected values (e.g. sensor reads 7.4 in a 7.0 solution, calibration value is 0.4@7.0). These will be applied to the raw readings from the probe in the field (e.g. linear interpolation) along with the analog circuit corrections, the device's ADC corrections, temperature compensation, and the pH correction formula.
 
 For other types of sensors the calibration may require temperature to be taken into account (temperature sensors, for example :P ), but most will require a similar setup with pre-calibrated solutions and readings taken at a few different setpoints. 
   
-
-
 
 
 The unit should have some way of recognizing that it has not been comissioned and to start that process. Sensor arrays will be calibrated separately using a TBD procedure appropriate for each type of sensor. Note that sensor arrays consist of multiple sensors. The idea is that these be released as a unit for the enterprise tier of product and can be swapped out as a whole -- other sensors being recycled or maintained by Digital Waters. However, we may also sell individual sensors for kit versions of the unit in which case these will have separate calibration values and serial numbers each. (Or maybe we don't calibrate them? Maybe we poset instructions on how to calibrate them and include a calibration routine in the unit itself?)
@@ -138,3 +166,9 @@ The unit should have some way of recognizing that it has not been comissioned an
 The community enclosure is intended to be able to be constructed using off the shelf plumbing parts with a smattering of 3-d printed parts and a few acrylic disks of appropriate sizes. 
 The general construction is as shown on the following figure:
 <img width="1131" height="819" alt="PVC_Overview drawio" src="https://github.com/user-attachments/assets/81089f52-7ed2-427a-a294-3a7f8e2fa4d3" />
+
+
+
+# Open Questions
+-This is kind of a bigger one, but can you detail how you plan to use the data the sensors give you? 
+ie: Here is metric A, and we use sensor's X and Y to get it.
