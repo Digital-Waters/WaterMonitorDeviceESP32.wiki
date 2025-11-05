@@ -130,3 +130,8 @@ For other types of sensors the calibration may require temperature to be taken i
 
 The unit should have some way of recognizing that it has not been comissioned and to start that process. Sensor arrays will be calibrated separately using a TBD procedure appropriate for each type of sensor. Note that sensor arrays consist of multiple sensors. The idea is that these be released as a unit for the enterprise tier of product and can be swapped out as a whole -- other sensors being recycled or maintained by Digital Waters. However, we may also sell individual sensors for kit versions of the unit in which case these will have separate calibration values and serial numbers each. (Or maybe we don't calibrate them? Maybe we poset instructions on how to calibrate them and include a calibration routine in the unit itself?)
  
+
+# Enclosure
+The community enclosure is intended to be able to be constructed using off the shelf plumbing parts with a smattering of 3-d printed parts and a few acrylic disks of appropriate sizes. 
+The general construction is as shown on the following figure:
+<img width="1131" height="819" alt="PVC_Overview drawio" src="https://github.com/user-attachments/assets/81089f52-7ed2-427a-a294-3a7f8e2fa4d3" />
