@@ -33,16 +33,19 @@ In addition to the external sensors, the board supports a DHT20-style temperatur
 Supported Sensors:
 
 
-| Sensor |
-|------- |
-| pH    |
-| ORP   |
-| Conductivity   |
-| Dissolved Oxygen  |
-| Temperature    |
-| Turbidity      |
-| Internal temperature  |
-| Internal humidity  |
+| Sensor | Range   | Units |
+| ---    |  ---    | ---   |
+| pH     | [0,14]  |  -    |
+| ORP    | -800, 800 |  mV  |
+| Conductivity |  [,] |  µS |
+| Dissolved Oxygen  | [0.00, 100.00] | % |
+| Temperature    | [-40.0, 100.0] | C |
+| Turbidity      | [0,1500 (TBC) ] | NTU |
+| Internal temperature  | [-40.0, 100.0] | C |
+| Internal humidity  | [0.00, 100.00] | % |
+
+
+
 
 ## Power
 Power is available via an internal battery or an external umbilical. While there is currently no built-in battery charger, the input section of the board does support a battery pack that can charge from 12-32V and supply ~5.8+V. The umbilical power supports 12-32V (and possibly lower). The design intent is that the unit can support external power only, internal power only, or external power with an internl backup battery that charges from the extetrnal power when available. While there is no battery charger, there is a dicharge monitor across the device's ground connection to be able to monitor battery discharge.
