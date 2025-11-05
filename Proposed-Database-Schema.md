@@ -85,8 +85,7 @@ Table Notes. For more detailed DB information and relationships, consult the Mir
 
 **tblTechnicians**
 - table contains records for technicians who are provisioning sensors and arrays
-
--db todo: add more details about the tech? email? OR tie to a user record?
+- db todo: add more details about the tech? email? OR tie to a user record?
 
 ***
 
