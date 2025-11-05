@@ -1,10 +1,10 @@
 _This is the notes for the proposed database schema. Included are details about tables, explanations, call outs for more info, etc._
 
-# Overall Notes
+## Overall Notes
 - all timestamps shall be in UTC, timezone recording TBD
 - db todo: location relationships
 
-# Table Notes. 
+## Table Notes. 
 For more detailed DB information and relationships, consult the Miro board. Currently v3
 
 **tblOrganizations**
