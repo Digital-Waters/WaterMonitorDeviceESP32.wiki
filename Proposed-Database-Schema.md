@@ -15,11 +15,53 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
 * Discuss : tblOrganizationTypes : values
 * Discuss : tblUserRoles : values
+
+
 * Discuss : tblDeviceStatuses : values
+- active
+- 
+
+In Use,
+Provisioning
+Provisioned
+In Testing 
+Pending Shipping
+In Transit
+Broken, 
+Lost, 
+RMA
+Maintenance
+Retired
+
+
+needsMaintenance, 
+needsCalibration
+isMalfunctioning, 
+isInaccurate, 
+
+
+
+
 * Discuss : tblSensors : values
+- andrew tbd
+
+
 * Discuss : tblSensorTypes : values
+- Camera
+- Temperature
+- pH
+- Dissolved Oxygen (DO)
+- Conductivity
+- Humidity 
+- Oxygen Reduction Potential (ORP)
+- Turbidity
+
+
 * Discuss : tblDeviceHardwareVersions : values
 * Discuss : derived data storage
+
+* tblSensors - add manufacturer
+* tblProvisionedSensors - pull out calibration into new table
 
 
 ## Overall Notes
