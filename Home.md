@@ -163,9 +163,9 @@ The unit should have some way of recognizing that it has not been comissioned an
 # Enclosure
 The community enclosure is intended to be able to be constructed using off the shelf plumbing parts with a smattering of 3-d printed parts and a few acrylic disks of appropriate sizes. 
 The general construction is as shown on the following figure:
-<img width="1131" height="819" alt="PVC_Overview drawio" src="https://github.com/user-attachments/assets/81089f52-7ed2-427a-a294-3a7f8e2fa4d3" />
 
 
+<img width="1241" height="958" alt="PVC_Overview2 drawio" src="https://github.com/user-attachments/assets/718e9bfb-caa7-4f65-aaa9-ca951256d37e" />
 
 # Open Questions
 - This is kind of a bigger one, but can you detail how you plan to use the data the sensors give you? 
