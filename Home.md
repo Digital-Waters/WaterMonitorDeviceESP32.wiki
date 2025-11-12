@@ -170,5 +170,6 @@ The general construction is as shown on the following figure:
 # Open Questions
 - This is kind of a bigger one, but can you detail how you plan to use the data the sensors give you? 
 ie: Here is metric A, and we use sensor's X and Y to get it.
+
 `ans: This will depend a lot on metrics and sensors, obviously. The end goal is to be able to have a simple, red/yellow/green light which gives an overall sense of if the water is safe to drink, swim in, etc. This will require more of the AI inferred data which will require models to be built once we start getting lots of data. Other factors are simpler like pH will tell you based on well-known metrics if the water is within certain safe regimes. Turbidity can also give you a sense of the "safeness" of the water as it is a metric used by municipal water testers. ORP and conductivity are a little more vague and can infer certain water characteristics given other information. If I can get this Raman spectrometer working then we'll be able to make some more informed decisions about what actual chemicals are in the water. Eventually these will all need to be tabulated.`
 
