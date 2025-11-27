@@ -178,7 +178,7 @@ ie: Here is metric A, and we use sensor's X and Y to get it.
 - Add external switched power to support external modem powered from device battery.
 - Add a service port for field debugging.
 - Move to original design with EEPROM and sensor support circuitry on a separate sensor board associated with the sensor array itself.
-- Reduce inter-board connections to 4 wires, I2C<SDA, I2C_SCL, Switched Power, and Ground.
+- Reduce inter-board connections to 4 wires, I2C_SDA, I2C_SCL, Switched Power, and Ground.
 - Move away from ESP dev kits -- use dedicated ESP module and separate camera module.
 - Add isolation and conductivity circuit to sensor array.
 - Additional sensor support: pressure, flow, etc.
