@@ -173,3 +173,12 @@ ie: Here is metric A, and we use sensor's X and Y to get it.
 
 `ans: This will depend a lot on metrics and sensors, obviously. The end goal is to be able to have a simple, red/yellow/green light which gives an overall sense of if the water is safe to drink, swim in, etc. This will require more of the AI inferred data which will require models to be built once we start getting lots of data. Other factors are simpler like pH will tell you based on well-known metrics if the water is within certain safe regimes. Turbidity can also give you a sense of the "safeness" of the water as it is a metric used by municipal water testers. ORP and conductivity are a little more vague and can infer certain water characteristics given other information. If I can get this Raman spectrometer working then we'll be able to make some more informed decisions about what actual chemicals are in the water. Eventually these will all need to be tabulated.`
 
+# Extensions
+- Add RTC crystal and battery / capacitor.
+- Add external switched power to support external modem powered from device battery.
+- Add a service port for field debugging.
+- Move to original design with EEPROM and sensor support circuitry on a separate sensor board associated with the sensor array itself.
+- Move away from ESP dev kits -- use dedicated ESP module and separate camera module.
+- Add isolation and conductivity circuit to sensor array.
+- Additional sensor support: pressure, flow, etc.
+- Raman sensor support.
