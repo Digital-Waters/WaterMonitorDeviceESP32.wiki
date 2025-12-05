@@ -2,13 +2,8 @@ _This is the notes for the proposed database schema. Included are details about 
 
 ## TODO List
 
-
 *  Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
 - add proposed details
-
-*  Discuss : location relationships
-- stick with upstream / downstream location for now (nullable)
-- tbd later: figure out a more fancy solution
 
 *  Discuss : Device logs requirements
 
@@ -23,17 +18,7 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblTechnicians : add more details about the tech? email? OR tie to a user record?
 * Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
 
-* Discuss : tblOrganizationTypes : values
-- Individual
-- Family
-- Association
-- Business
-- Government Organization
-- 
 
-* Discuss : tblUserRoles : values
-- Administrator 
-- User
 
 
 
@@ -63,18 +48,9 @@ isInaccurate,
 
 
 * Discuss : tblSensors : values
-- andrew tbd
 
 
-* Discuss : tblSensorTypes : values
-- Camera
-- Temperature
-- pH
-- Dissolved Oxygen (DO)
-- Conductivity
-- Humidity 
-- Oxygen Reduction Potential (ORP)
-- Turbidity
+
 
 
 * Discuss : tblDeviceHardwareVersions : values
@@ -88,8 +64,13 @@ isInaccurate,
 
 
 ## Decisions / Action Items
-*   Discuss : table naming: tblCustomers vs tblOrganizations
->  tblOrganizations
+* Discuss : table naming: tblCustomers vs tblOrganizations
+  * Decision : tblOrganizations
+
+* Discuss : location relationships
+  * stick with upstream / downstream location for now (nullable)
+  * tbd later: figure out a more fancy solution
+
 
 
 
@@ -105,6 +86,13 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 **tblOrganizationTypes**
 - A lookup table. Possible values: Community Group, Business, City Dept, Individual, etc.
 - Establishes the organization type for UI, communication, etc.
+- Values
+> - Individual
+> - Family
+> - Association
+> - Business
+> - Government Organization
+> - 
 
 **tblUsers**
 - This table holds the users.
@@ -117,6 +105,10 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 **tblUserRoles**
 - A lookup table. Possible values: Admin, User, etc.
 - Establishes the user's role within an organization.
+- Values
+> - Administrator 
+> - User
+
 
 **tblApiKeys**
 - table that holds the active API keys assigned to an organization
@@ -145,13 +137,23 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 **tblSensors**
 - This table holds list of all sensor models that we can provision
 - old sensor models can be flagged as retired so they can remain in the DB for data use, but can no longer be selected for provisioning, etc.
+- Values
+-> Andrew linked in discord
+
 
 **tblSensorTypes**
 - lookup table. Holds the type assigned to a sensor model
 - Used to classify and group sensor models for UI helpfullness, 
 - ex : In provisioning a standard sensor array, the UI could pre-filter the selectable sensor models by Type. So if we have two Temperature sensors available, then the list box will be filtered to just those two.
-- Possible values : Temperature, pH, etc.
-
+- Values
+> - Camera
+> - Temperature
+> - pH
+> - Dissolved Oxygen (DO)
+> - Conductivity
+> - Humidity 
+> - Oxygen Reduction Potential (ORP)
+> - Turbidity
 
 **tblProvisionedSensors**
 - this table contains records for every provisioned sensor. 
