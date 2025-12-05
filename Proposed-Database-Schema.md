@@ -2,9 +2,6 @@ _This is the notes for the proposed database schema. Included are details about 
 
 ## TODO List
 
-*  Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
-  * add proposed details
-
 *  Discuss : Device logs requirements
 
 *  Discuss : tblOrganizations
@@ -18,34 +15,14 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblTechnicians : add more details about the tech? email? OR tie to a user record?
 * Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
 
-* Discuss : tblDeviceStatuses : values
-- active
-- 
-
-In Use,
-Provisioning
-Provisioned
-In Testing 
-Pending Shipping
-In Transit
-Broken, 
-Lost, 
-RMA
-Maintenance
-Retired
-
-
-needsMaintenance, 
-needsCalibration
-isMalfunctioning, 
-isInaccurate, 
-
-
+* Discuss : tblDevices : adding columns that can be turned on if the system finds an issue
+  * needsMaintenance, 
+  * needsCalibration
+  * isMalfunctioning, 
+  * isInaccurate, 
 
 * Discuss : tblDeviceHardwareVersions : values
 * Discuss : derived data storage
-
-
 
 
 
@@ -58,11 +35,14 @@ isInaccurate,
   * Decision : stick with upstream / downstream location for now (nullable)
   * Decision : tbd later: figure out a more fancy solution
 
-* tblLocations - add depth?
+* Discuss : tblLocations - add depth?
   * Decision : not at this time
 
-* tblProvisionedSensors 
+* Discuss : tblProvisionedSensors 
   * Action: pull out calibration into new table
+
+* Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
+  * Action : figure out proposed spec
 
 
 ## Table Notes. 
@@ -114,7 +94,20 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 
 **tblDeviceStatuses**
 - lookup table. Used to indicate the current status of the device
-- Possible values: Active, Provisioning, Not in service, etc.
+- Values: 
+> - In Use,
+> - Provisioning
+> - Provisioned
+> - In Testing 
+> - Pending Shipping
+> - In Transit
+> - Broken 
+> - Lost 
+> - RMA
+> - In Maintenance
+> - Retired
+
+
 
 **tblDeviceHardwareVersions**
 - lookup table. Used to indicate the version of the main hardware installed (not the sensor array)
