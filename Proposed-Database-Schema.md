@@ -1,8 +1,7 @@
 _This is the notes for the proposed database schema. Included are details about tables, explanations, call outs for more info, etc._
 
 ## TODO List
-*  Discuss : table naming: tblCustomers vs tblOrganizations
-- tblOrganizations
+
 
 *  Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
 - add proposed details
@@ -88,8 +87,11 @@ isInaccurate,
 - not at this time
 
 
-## Overall Notes
--
+## Decisions / Action Items
+*   Discuss : table naming: tblCustomers vs tblOrganizations
+>  tblOrganizations
+
+
 
 ## Table Notes. 
 For more detailed DB information and relationships, consult the Miro board. Currently v3
