@@ -18,10 +18,6 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblTechnicians : add more details about the tech? email? OR tie to a user record?
 * Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
 
-
-
-
-
 * Discuss : tblDeviceStatuses : values
 - active
 - 
@@ -46,32 +42,27 @@ isInaccurate,
 
 
 
-
-* Discuss : tblSensors : values
-
-
-
-
-
 * Discuss : tblDeviceHardwareVersions : values
 * Discuss : derived data storage
 
-* tblSensors - add manufacturer
-* tblProvisionedSensors - pull out calibration into new table
 
-* tblLocations - add depth?
-- not at this time
+
 
 
 ## Decisions / Action Items
+
 * Discuss : table naming: tblCustomers vs tblOrganizations
   * Decision : tblOrganizations
 
 * Discuss : location relationships
-  * stick with upstream / downstream location for now (nullable)
-  * tbd later: figure out a more fancy solution
+  * Decision : stick with upstream / downstream location for now (nullable)
+  * Decision : tbd later: figure out a more fancy solution
 
+* tblLocations - add depth?
+  * Decision : not at this time
 
+* tblProvisionedSensors 
+  * Action: pull out calibration into new table
 
 
 ## Table Notes. 
