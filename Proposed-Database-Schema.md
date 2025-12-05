@@ -3,7 +3,7 @@ _This is the notes for the proposed database schema. Included are details about 
 ## TODO List
 
 *  Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
-- add proposed details
+  * add proposed details
 
 *  Discuss : Device logs requirements
 
