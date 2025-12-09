@@ -22,6 +22,56 @@ _This is the notes for the proposed database schema. Included are details about 
   * isInaccurate, 
 
 * Discuss : tblDeviceHardwareVersions : values
+
+name
+version
+desc
+isactive
+
+
+OG #1
+1.0
+rpi + orig sled + 3"
+
+
+OG #2
+1.1
+rpi + 3d sled  + 3"
+
+
+andrews 1
+1.0
+esp + 3d sled  + 2"
+
+
+andrews 2
+1.1
+esp (new board) + 3d sled  + 2"
+
+--------------
+
+v: 1.0
+n: og device
+d: rpi + orig sled + 3"
+
+1.1
+n: og device and new sled
+d: rpi + 3d sled  + 3"
+
+
+2.0
+n: 
+d: esp + 3d sled  + 2"
+
+2.0.1
+n: 
+d: esp + 3d sled  + 2"
+
+2.1
+esp (new board) + 3d sled  + 2"
+
+
+
 * Discuss : derived data storage
 
 
