@@ -15,61 +15,6 @@ _This is the notes for the proposed database schema. Included are details about 
 * Discuss : tblTechnicians : add more details about the tech? email? OR tie to a user record?
 * Discuss : tblDataCaptures : need to discuss how to flag a capture as problamatic, and do we need to log details elsewhere?
 
-* Discuss : tblDevices : adding columns that can be turned on if the system finds an issue
-  * needsMaintenance, 
-  * needsCalibration
-  * isMalfunctioning, 
-  * isInaccurate, 
-
-* Discuss : tblDeviceHardwareVersions : values
-
-name
-version
-desc
-isactive
-
-
-OG #1
-1.0
-rpi + orig sled + 3"
-
-
-OG #2
-1.1
-rpi + 3d sled  + 3"
-
-
-andrews 1
-1.0
-esp + 3d sled  + 2"
-
-
-andrews 2
-1.1
-esp (new board) + 3d sled  + 2"
-
---------------
-
-v: 1.0
-n: og device
-d: rpi + orig sled + 3"
-
-1.1
-n: og device and new sled
-d: rpi + 3d sled  + 3"
-
-
-2.0
-n: 
-d: esp + 3d sled  + 2"
-
-2.0.1
-n: 
-d: esp + 3d sled  + 2"
-
-2.1
-esp (new board) + 3d sled  + 2"
-
 
 
 * Discuss : derived data storage
@@ -93,6 +38,14 @@ esp (new board) + 3d sled  + 2"
 
 * Discuss : all timestamps shall be in UTC, timezone recording TBD. Various ways to do this. Should chat about them.
   * Action : figure out proposed spec
+
+* Discuss : tblDevices : adding columns that can be turned on if the system finds an issue
+  * Examples:
+    * needsMaintenance, 
+    * needsCalibration
+    * isMalfunctioning, 
+    * isInaccurate, 
+  * Action : add these columns as needed during the development of any system analysis tools
 
 
 ## Table Notes. 
@@ -161,7 +114,27 @@ For more detailed DB information and relationships, consult the Miro board. Curr
 
 **tblDeviceHardwareVersions**
 - lookup table. Used to indicate the version of the main hardware installed (not the sensor array)
-- Possible values: TBD
+- examples:
+
+version number: 1.0
+name: og device
+description: rpi + orig sled + 3"
+
+v: 1.1
+n: og device and new sled
+d: rpi + 3d sled  + 3"
+
+2.0
+n: 
+d: esp + 3d sled  + 2"
+
+2.0.1
+n: 
+d: esp + 3d sled  + 2"
+
+2.1
+esp (new board) + 3d sled  + 2"
+
 
 **tblMaintenance**
 - Table for maintenance records.
