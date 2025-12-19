@@ -4,8 +4,7 @@ _This is the notes for the proposed database schema. Included are details about 
 
 *  Discuss : Device logs requirements
 
-*  Discuss : tblOrganizations
-   * isActive and isDeleted. Do we need both?
+
 
 *  Discuss : tblDevices 
    * do we need to add enclosure types?
@@ -46,6 +45,11 @@ _This is the notes for the proposed database schema. Included are details about 
     * isMalfunctioning, 
     * isInaccurate, 
   * Action : add these columns as needed during the development of any system analysis tools
+
+*  Discuss : tblOrganizations
+   * isActive and isDeleted. Do we need both?
+   * a true delete is cleaner. But a delete flag allows you to avoid expensive delete actions in the db. really only comes into play if you have large tables and you need to delete out of them.
+  * Action: drop idDeleted for now.
 
 
 ## Table Notes. 
