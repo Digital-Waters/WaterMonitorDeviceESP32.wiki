@@ -45,7 +45,7 @@ _This is the notes for the proposed database schema. Included are details about 
 *  Discuss : tblOrganizations
    * isActive and isDeleted. Do we need both?
    * a true delete is cleaner. But a delete flag allows you to avoid expensive delete actions in the db. really only comes into play if you have large tables and you need to delete out of them.
-   * Action: drop idDeleted for now.
+   * Action: drop isDeleted for now.
 
 
 ## Table Notes. 
